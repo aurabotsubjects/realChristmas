@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en-NZ"><head><meta charset="utf-8">
+<title>The Real Action Christmas — The Night the Silence Broke</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Patrick+Hand&family=Jost:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffc400;--red:#e10600;--ink:#0a0a0a;--paper:#f6f1e4}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;font-family:'Patrick Hand','Comic Sans MS',cursive;color:#fff;user-select:none}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#slide{position:absolute;inset:0;overflow:hidden;background:#000}
+#fxc{position:absolute;inset:0;z-index:6;pointer-events:none}
+#halftone{position:absolute;inset:0;z-index:50;pointer-events:none;background-image:radial-gradient(circle,rgba(0,0,0,.6) 0 1.5px,transparent 2px);background-size:7px 7px;mix-blend-mode:multiply;opacity:.32}
+#flash{position:absolute;inset:0;z-index:60;background:#fff;opacity:0;pointer-events:none}
+#flash.go{animation:flash .7s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.shake{animation:shake .75s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translate(-6px,3px)}20%,80%{transform:translate(14px,-8px) rotate(.4deg)}30%,50%,70%{transform:translate(-24px,12px) rotate(-.6deg)}40%,60%{transform:translate(24px,-12px) rotate(.6deg)}}
+.pause,.read,.verse,.chap,.tbc,.title,.act{position:absolute;inset:0;overflow:hidden}
+/* speed lines */
+.speed{position:absolute;inset:-60%;z-index:3;pointer-events:none;background:repeating-conic-gradient(from 0deg,#fff 0 .8deg,transparent .8deg 3.6deg);-webkit-mask-image:radial-gradient(circle,transparent 28%,#000 75%);mask-image:radial-gradient(circle,transparent 28%,#000 75%);opacity:.14;animation:spin 40s linear infinite}
+.speed.hot{opacity:.3;animation-duration:12s}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* art */
+.artwrap{position:absolute;top:0;bottom:0;left:0;width:61%;background:#fff;clip-path:polygon(0 0,100% 0,89.5% 100%,0 100%);z-index:2}
+.artwrap.flip{left:auto;right:0;clip-path:polygon(10.5% 0,100% 0,100% 100%,0 100%)}
+.art{position:absolute;inset:0 14px 0 0;clip-path:polygon(0 0,100% 0,89.5% 100%,0 100%);background:#0b0b0b;overflow:hidden}
+.flip .art{inset:0 0 0 14px;clip-path:polygon(10.5% 0,100% 0,100% 100%,0 100%)}
+.art img{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;filter:contrast(1.12);animation:kb 22s ease-out both;transform:translate(var(--px,0),var(--py,0))}
+@keyframes kb{from{scale:1.0}to{scale:1.1}}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(from 0deg at 50% 60%,#1a1a1a 0 3deg,#050505 3deg 6deg)}
+.ph span{font-family:'Permanent Marker','Rock Salt',Impact,sans-serif;font-size:80px;color:#fff;opacity:.28;letter-spacing:4px}
+.ph::after{content:"drop image here";position:absolute;bottom:40px;font:26px 'Patrick Hand','Comic Sans MS',cursive;color:#fff;opacity:.35}
+.ht{position:absolute;inset:0;background-image:radial-gradient(#000 32%,transparent 36%);background-size:10px 10px;-webkit-mask-image:linear-gradient(to top,#000,transparent 55%);mask-image:linear-gradient(to top,#000,transparent 55%);opacity:.65}
+/* text box */
+.box{position:absolute;right:50px;top:64px;bottom:64px;width:780px;background:var(--paper);color:#111;padding:50px 54px;display:flex;align-items:center;z-index:10;outline:5px solid #000;outline-offset:-16px;box-shadow:14px 14px 0 var(--gold);animation:boxin .55s .1s both cubic-bezier(.2,1.2,.4,1);transition:transform .25s}
+.box.left{right:auto;left:50px}
+.box:hover{transform:rotate(-.7deg) scale(1.012)}
+@keyframes boxin{from{transform:translateX(120px) skewX(-8deg);opacity:0}to{transform:none;opacity:1}}
+.box.left{animation-name:boxinL}
+@keyframes boxinL{from{transform:translateX(-120px) skewX(8deg);opacity:0}to{transform:none;opacity:1}}
+.txt{font-size:40px;line-height:1.38;width:100%}
+.txt p{margin-bottom:.7em;opacity:0;animation:fadeup .6s both;animation-delay:calc(.5s + var(--i)*.55s)}
+.txt p:first-child::first-letter{font-family:'Permanent Marker','Rock Salt',Impact,sans-serif;font-size:2em;float:left;line-height:.85;padding-right:10px;color:#000;-webkit-text-stroke:0}
+@keyframes fadeup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.chip{position:absolute;top:26px;z-index:30;background:#000;color:var(--gold);font-family:'Jost','Arial',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:4px;font-size:26px;padding:6px 20px;transform:skewX(-12deg);border:3px solid var(--gold)}
+.chip.l{left:26px}.chip.r{right:26px}
+.sfx{position:absolute;z-index:25;font-family:'Permanent Marker','Rock Salt',Impact,sans-serif;font-size:140px;line-height:1;color:var(--gold);-webkit-text-stroke:7px #000;paint-order:stroke fill;text-shadow:12px 12px 0 #000;transform:rotate(-9deg);animation:pop .7s .25s both cubic-bezier(.2,2.4,.4,1),wob 2.4s 1s ease-in-out infinite;pointer-events:none}
+@keyframes pop{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:scale(1) rotate(-9deg);opacity:1}}
+@keyframes wob{50%{transform:scale(1.06) rotate(-6deg)}}
+/* class read */
+.read{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#000;padding:100px 150px}
+.badge{font-family:'Jost','Arial',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:6px;font-size:44px;background:var(--gold);color:#000;padding:10px 38px;transform:skewX(-12deg);animation:pulse 1.4s ease-in-out infinite;z-index:10;margin-bottom:50px}
+@keyframes pulse{50%{transform:skewX(-12deg) scale(1.07);box-shadow:0 0 50px var(--gold)}}
+.rtxt{font-family:'Patrick Hand','Comic Sans MS',cursive;font-weight:700;font-size:74px;line-height:1.3;z-index:10;text-shadow:6px 6px 0 #000}
+.rtxt em{color:var(--gold);font-style:normal}
+.rref{margin-top:40px;font:36px 'Patrick Hand','Comic Sans MS',cursive;opacity:.8;z-index:10}
+/* pause */
+.pause{background:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 120px}
+.pause::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#000 30%,transparent 34%);background-size:16px 16px;opacity:.35;-webkit-mask-image:radial-gradient(circle,transparent 20%,#000 90%);mask-image:radial-gradient(circle,transparent 20%,#000 90%)}
+.pbadge{position:relative;white-space:nowrap;font-family:'Permanent Marker','Rock Salt',Impact,sans-serif;font-size:80px;letter-spacing:5px;background:#000;color:var(--gold);padding:6px 60px;transform:rotate(-2.5deg) skewX(-6deg);border:6px solid #fff;animation:pop .6s both cubic-bezier(.2,2,.4,1);z-index:2}
+.pq{position:relative;z-index:2;margin-top:44px;background:#fff;color:#000;border:10px solid #000;box-shadow:18px 18px 0 #000;padding:50px 64px;font-size:58px;line-height:1.28;font-weight:700;text-align:center;max-width:1560px;animation:boxin .6s .25s both;transition:transform .25s}
+.pq:hover{transform:scale(1.015) rotate(.4deg)}
+.psub{position:relative;z-index:2;margin-top:40px;font:36px 'Patrick Hand','Comic Sans MS',cursive;color:#fff;text-shadow:3px 3px 0 #000;text-align:center;max-width:1400px}
+.timer{position:relative;z-index:2;margin-top:28px;display:flex;gap:18px;align-items:center}
+.btn{font-family:'Jost','Arial',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:3px;font-size:30px;background:#000;color:var(--gold);border:3px solid var(--gold);padding:8px 26px;cursor:pointer;transform:skewX(-10deg);transition:all .15s}
+.btn:hover{background:var(--gold);color:#000;transform:skewX(-10deg) scale(1.08);box-shadow:0 0 30px var(--gold)}
+#tm{font-family:'Permanent Marker','Rock Salt',Impact,sans-serif;font-size:90px;color:#fff;text-shadow:5px 5px 0 #000;min-width:130px}
+/* verse */
+.verse{background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 190px}
+.verse .qm{font-family:'Permanent Marker','Rock Salt',Impact,sans-serif;font-size:420px;line-height:.5;color:var(--gold);z-index:5;height:150px;text-shadow:10px 10px 0 #000;-webkit-text-stroke:0}
+.verse .vt{font-size:68px;line-height:1.35;font-style:italic;z-index:5;border-left:14px solid var(--gold);padding-left:50px;text-align:left;text-shadow:5px 5px 0 #000;animation:fadeup .9s .2s both}
+.verse .vr{font-family:'Jost','Arial',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:8px;font-size:48px;color:var(--gold);margin-top:44px;z-index:5}
+/* chapter */
+.chap{background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.chap .lbl{font-family:'Jost','Arial',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:22px;font-size:62px;color:#fff;z-index:10}
+.chap .num{font-family:'Permanent Marker','Rock Salt',Impact,sans-serif;font-size:520px;line-height:.85;color:#000;-webkit-text-stroke:10px #fff;paint-order:stroke fill;text-shadow:20px 20px 0 var(--gold);z-index:10;animation:slam .8s both cubic-bezier(.2,1.6,.4,1)}
+@keyframes slam{from{transform:scale(3.5);opacity:0}to{transform:scale(1);opacity:1}}
+.chap h1{font-family:'Permanent Marker','Rock Salt',Impact,sans-serif;font-size:130px;letter-spacing:4px;z-index:10;color:#fff;text-shadow:8px 8px 0 var(--red);animation:fadeup .8s .6s both}
+.chap .ref{font:38px 'Patrick Hand','Comic Sans MS',cursive;color:var(--gold);z-index:10;margin-top:18px;animation:fadeup .8s .9s both}
+.chap .tm{font-family:'Jost','Arial',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:5px;font-size:28px;color:#aaa;z-index:10;margin-top:12px}
+/* title */
+.title{background:#000}
+.title .bg{position:absolute;inset:0}
+.title .bg img{width:100%;height:100%;object-fit:cover;animation:kb 30s both}
+.title .bgshade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92),rgba(0,0,0,.2) 55%,rgba(0,0,0,.6));z-index:2}
+.title .inner{position:absolute;z-index:10;left:90px;right:90px;bottom:90px}
+.title .pre{font-family:'Jost','Arial',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:14px;font-size:44px;color:var(--gold);animation:fadeup .8s .2s both}
+.title h1{font-family:'Permanent Marker','Rock Salt',Impact,sans-serif;font-size:230px;line-height:.92;letter-spacing:3px;-webkit-text-stroke:8px #000;paint-order:stroke fill;text-shadow:14px 14px 0 var(--red);animation:slam .9s .35s both cubic-bezier(.2,1.6,.4,1);transition:transform .2s}
+.title h1:hover{transform:scale(1.03) rotate(-1deg)}
+.title .sub{font:46px 'Patrick Hand','Comic Sans MS',cursive;margin-top:26px;animation:fadeup .8s 1s both}
+.title .keys{margin-top:34px;font-family:'Jost','Arial',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:4px;font-size:26px;color:#bbb;animation:fadeup .8s 1.3s both}
+/* tbc */
+.tbc{background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.tbc h1{font-family:'Permanent Marker','Rock Salt',Impact,sans-serif;font-size:230px;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill;text-shadow:14px 14px 0 var(--gold);transform:rotate(-4deg);z-index:10;animation:slam .9s both cubic-bezier(.2,1.6,.4,1)}
+.tbc p{z-index:10;font:48px 'Patrick Hand','Comic Sans MS',cursive;margin-top:50px;max-width:1300px;animation:fadeup .8s 1s both}
+/* activity */
+.act{background:var(--paper);color:#111;padding:48px 80px}
+.act::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#000 22%,transparent 26%);background-size:14px 14px;opacity:.07;pointer-events:none}
+.act h2{font-family:'Permanent Marker','Rock Salt',Impact,sans-serif;font-size:110px;letter-spacing:3px;color:#000;-webkit-text-stroke:0;text-shadow:7px 7px 0 var(--gold);position:relative;line-height:1}
+.act .abody{position:relative;font-size:38px;line-height:1.35;margin-top:22px}
+.act .abody li{margin:.25em 0 .25em 1.3em}
+.act .abody b{font-family:'Jost','Arial',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:2px;font-weight:400}
+.cards{display:flex;gap:44px;margin-top:40px}
+.card{flex:1;background:#000;color:#fff;border:6px solid #000;box-shadow:12px 12px 0 var(--gold);padding:34px;cursor:pointer;transition:all .2s;position:relative}
+.card:hover{transform:translateY(-12px) rotate(-1.2deg);box-shadow:20px 20px 0 var(--red)}
+.card h3{font-family:'Permanent Marker','Rock Salt',Impact,sans-serif;font-size:76px;color:var(--gold);letter-spacing:2px;line-height:1}
+.card p{font-size:32px;margin-top:14px;line-height:1.3}
+.card .go{font-family:'Jost','Arial',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:4px;font-size:26px;color:#000;background:var(--gold);display:inline-block;padding:4px 16px;margin-top:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.panel{background:#fff;border:6px solid #000;padding:20px 28px;box-shadow:10px 10px 0 #000}
+.script p{margin:.3em 0;font-size:34px;line-height:1.28}
+.script p b{font-family:'Jost','Arial',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:2px;font-weight:400;background:#000;color:var(--gold);padding:0 10px;margin-right:8px;font-size:.85em}
+.script p i{color:#555}
+.sheet{position:relative;background:#fff;border:6px solid #000;padding:20px 28px;font-size:27px}
+.sheet h4{font-family:'Jost','Arial',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:2px;font-weight:400;font-size:28px;background:#000;color:#fff;display:inline-block;padding:2px 12px;margin:10px 0 4px}
+.line{border-bottom:2px solid #333;height:34px}
+.draw{border:5px dashed #000;height:280px;display:flex;align-items:center;justify-content:center;font-family:'Permanent Marker','Rock Salt',Impact,sans-serif;font-size:60px;color:#bbb}
+.stat{display:flex;align-items:center;gap:12px;margin:5px 0}.stat span{width:200px;font-family:'Jost','Arial',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:2px}.stat i{flex:1;height:26px;border:3px solid #000;background:repeating-linear-gradient(90deg,#fff 0 9.5%,#000 9.5% 10%)}
+/* hud */
+#hud{position:absolute;z-index:80;top:0;left:0;right:0;display:flex;gap:10px;padding:14px;justify-content:center;opacity:0;transition:opacity .3s;pointer-events:none}
+#hud.show{opacity:1;pointer-events:auto}
+#hud .btn{font-size:22px;padding:5px 16px}
+#prog{position:absolute;z-index:80;bottom:0;left:0;height:9px;background:var(--gold);width:0;transition:width .3s}
+#cnt{position:absolute;z-index:80;bottom:14px;right:22px;font-family:'Jost','Arial',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:3px;color:#fff;opacity:.6;font-size:22px;text-shadow:2px 2px 0 #000}
+.nav{position:absolute;z-index:70;top:0;bottom:0;width:90px;cursor:pointer;opacity:0;transition:opacity .2s;display:flex;align-items:center;justify-content:center;font-family:'Permanent Marker','Rock Salt',Impact,sans-serif;font-size:120px;color:var(--gold);text-shadow:5px 5px 0 #000}
+.nav:hover{opacity:.9}#prev{left:0}#next{right:0}
+#note{position:absolute;z-index:85;left:0;right:0;bottom:0;background:#111;color:#fff;border-top:6px solid var(--gold);padding:18px 40px;font-size:30px;display:none}
+#note b{color:var(--gold);font-family:'Jost','Arial',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:3px}
+@media print{
+ html,body{overflow:visible;background:#fff;height:auto}
+ #stage{position:static;transform:none!important;width:auto;height:auto}
+ #slide{position:static;background:#fff;overflow:visible}
+ #hud,#halftone,#flash,#fxc,.nav,#prog,#cnt,#note,.noprint,.act::before,.act h2 small{display:none!important}
+ .act{background:#fff;padding:0}
+ .act .abody>*:not(.sheet){display:none}
+ .act h2{font-size:48px;text-shadow:none;margin-bottom:6px}
+ .sheet{border-width:3px;box-shadow:none;font-size:13pt}
+ .script p{font-size:15pt!important;line-height:1.35}
+ .script p b{background:#000!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .line{height:30px}
+}
+
+/* ===== THEME: grunge violet / cream (inspired by reference) ===== */
+:root{--gold:#b794f6;--red:#6a3bdc;--ink:#0e0a14;--paper:#efe7d6;--vio:#7c4dff}
+html,body,#slide{background:var(--ink)}
+.read,.verse,.chap,.tbc,.title{background:transparent}
+.title .ph{background:transparent}
+body{font-family:'Patrick Hand','Comic Sans MS',cursive}
+#grain{position:absolute;inset:0;z-index:51;pointer-events:none;opacity:.3;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+#halftone{opacity:.22;background-image:radial-gradient(circle,rgba(14,10,20,.8) 0 1.5px,transparent 2px)}
+.brush{position:absolute;z-index:1;background:var(--vio);filter:url(#rough);pointer-events:none}
+.b1{left:-80px;top:90px;width:760px;height:150px;transform:rotate(-7deg);opacity:.5}
+.b2{right:-100px;bottom:110px;width:980px;height:210px;transform:rotate(4deg);opacity:.32}
+.b3{left:40%;top:-40px;width:420px;height:90px;transform:rotate(3deg);opacity:.35}
+.speed{background:repeating-conic-gradient(from 0deg,#b794f6 0 .5deg,transparent .5deg 6deg);opacity:.05}
+.speed.hot{opacity:.11}
+.artwrap{background:var(--paper)}
+.ph{background:linear-gradient(135deg,#1c1236,#0e0a14 70%)}
+.ht{background-image:radial-gradient(#0e0a14 32%,transparent 36%)}
+.chip{background:var(--ink);color:var(--paper);border:3px solid var(--vio);font-size:24px}
+.box{background:var(--paper);color:#17101f;outline:4px solid #17101f;box-shadow:14px 14px 0 var(--vio);padding:46px 54px}
+.txt{font-size:46px;line-height:1.26}
+.txt p:first-child::first-letter{font-family:'Permanent Marker',cursive;color:var(--vio);font-size:1.9em}
+.sfx{color:var(--paper);-webkit-text-stroke:0;text-shadow:9px 9px 0 var(--vio);filter:url(#ink)}
+.badge{background:var(--paper);color:#17101f;font-size:40px}
+.rtxt{font-family:'Patrick Hand',cursive;font-weight:400;font-size:88px;line-height:1.18;color:var(--paper);text-shadow:6px 6px 0 rgba(0,0,0,.6)}
+.rtxt em{color:#c4a8ff;font-style:normal;filter:url(#ink)}
+.rref{font:44px 'Patrick Hand',cursive;color:#c4a8ff}
+.pause{background:#4a1fc0}
+.pause::before{background-image:radial-gradient(#0e0a14 30%,transparent 34%);opacity:.45}
+.pbadge{background:var(--ink);color:var(--paper);border:5px solid var(--paper);filter:url(#ink)}
+.pq{background:var(--paper);color:#17101f;border:8px solid #17101f;box-shadow:16px 16px 0 #0e0a14;font-family:'Patrick Hand',cursive;font-weight:400;font-size:70px;line-height:1.15}
+.psub{font:44px 'Patrick Hand',cursive;color:var(--paper);text-shadow:3px 3px 0 #0e0a14}
+.btn{background:var(--ink);color:var(--paper);border:3px solid var(--paper)}
+.btn:hover{background:var(--paper);color:#17101f;box-shadow:0 0 30px var(--vio)}
+#tm{color:var(--paper)}
+.verse .qm{color:var(--vio);text-shadow:none;filter:url(#ink)}
+.verse .vt{font-size:76px;line-height:1.2;font-style:normal;color:var(--paper);border-left:14px solid var(--vio);text-shadow:4px 4px 0 rgba(0,0,0,.6)}
+.verse .vr{color:#c4a8ff;font-size:46px;letter-spacing:6px}
+.chap .lbl{color:var(--paper);font-size:52px;letter-spacing:20px}
+.chap .num{color:var(--paper);-webkit-text-stroke:0;text-shadow:18px 18px 0 var(--vio);filter:url(#ink)}
+.chap h1{color:var(--paper);text-shadow:8px 8px 0 var(--vio);filter:url(#ink);font-size:118px}
+.chap .ref{color:#c4a8ff;font-size:46px}.chap .tm{color:#9d93b3}
+.title h1{color:var(--paper);-webkit-text-stroke:0;text-shadow:12px 12px 0 var(--vio);filter:url(#ink);font-size:210px}
+.title .pre{color:var(--paper);font-size:40px}
+.title .sub{font:52px 'Patrick Hand',cursive;color:var(--paper)}
+.title .keys{color:#a99ec2}
+.title .bgshade{background:linear-gradient(to top,rgba(14,10,20,.95),rgba(14,10,20,.2) 55%,rgba(14,10,20,.65))}
+.tbc h1{color:var(--paper);-webkit-text-stroke:0;text-shadow:12px 12px 0 var(--vio);filter:url(#ink)}
+.tbc p{font:56px 'Patrick Hand',cursive}
+.act{background:var(--paper);color:#17101f;font-size:40px}
+.act::before{background-image:radial-gradient(#7c4dff 22%,transparent 26%);opacity:.12}
+.act h2{color:#17101f;text-shadow:6px 6px 0 #b794f6;filter:url(#ink)}
+.act .abody{font-size:42px}
+.act .abody b{font-family:'Jost',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.card{background:var(--ink);color:var(--paper);border:5px solid #17101f;box-shadow:12px 12px 0 var(--vio)}
+.card h3{color:#c4a8ff}.card .go{background:var(--paper);color:#17101f}
+.card:hover{box-shadow:20px 20px 0 #17101f}
+.panel,.sheet{border:5px solid #17101f;box-shadow:10px 10px 0 var(--vio);background:#fbf7ec}
+.sheet{box-shadow:none}
+.script p{font-size:38px}
+.script p b{background:var(--ink);color:#d6c4ff;font-size:.72em}
+.sheet h4{background:var(--ink);color:var(--paper)}
+.draw{color:#bdb3d0}.stat i{background:repeating-linear-gradient(90deg,#fff 0 9.5%,#17101f 9.5% 10%)}
+#prog{background:var(--vio)}#cnt{color:var(--paper)}
+.nav,#hud .btn{font-size:inherit}
+
+.speed{display:none}
+.collage{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.collage .blk{position:absolute;background:#7c4dff;filter:url(#dry)}
+.collage .blk.d{background:#2b1760}
+.collage .blk.l{background:#b794f6}
+.collage .note{position:absolute;color:#b9a2f0;font-family:'Patrick Hand',cursive;opacity:.5;white-space:nowrap;letter-spacing:5px;line-height:1.1}
+.collage .note.v{writing-mode:vertical-rl}
+.collage .trk{position:absolute;color:#c9b6ff;opacity:.55;font-family:'Jost',sans-serif;font-weight:800;letter-spacing:3px;font-size:30px;line-height:1.5;text-transform:uppercase}
+.collage svg{position:absolute;filter:url(#ink)}
+.collage .sc{position:absolute;opacity:.7}
+.brush{display:none}
+
+.rtxt{font-family:'Permanent Marker','Patrick Hand',cursive!important;font-size:70px!important;line-height:1.3!important}
+.pq{font-family:'Permanent Marker','Patrick Hand',cursive!important;font-size:58px!important;line-height:1.3!important}
+.psub{font-family:'Permanent Marker','Patrick Hand',cursive!important;font-size:34px!important}
+.verse .vt{font-family:'Permanent Marker','Patrick Hand',cursive!important;font-size:62px!important;line-height:1.3!important}
+.tbc p{font-family:'Permanent Marker','Patrick Hand',cursive!important;font-size:46px!important}
+.title .sub,.chap .ref,.rref{font-family:'Permanent Marker','Patrick Hand',cursive!important}
+.title .sub{font-size:40px!important}.chap .ref{font-size:38px!important}.rref{font-size:36px!important}
+.chip{font-family:'Permanent Marker',cursive;font-weight:400;letter-spacing:2px}
+.collage .note{font-family:'Permanent Marker',cursive;font-size:30px}
+.posterex img{width:100%;border:6px solid #17101f;box-shadow:10px 10px 0 #7c4dff;transform:rotate(2deg)}.posterex p{font-size:26px;margin-top:16px;line-height:1.1}
+@media print{.brush,#grain{display:none!important}.script p{font-size:15pt!important}}
+
+.title h1{font-size:176px!important}
+.title .menu{display:flex;gap:22px;margin-top:30px;animation:fadeup .8s 1.1s both}
+.title .menu button{font-family:'Permanent Marker',cursive;font-size:42px;padding:12px 34px;background:var(--paper);color:var(--ink);border:5px solid var(--ink);box-shadow:8px 8px 0 var(--vio);cursor:pointer;transform:rotate(-1.5deg);transition:transform .15s,box-shadow .15s,background .15s}
+.title .menu button:nth-child(even){transform:rotate(1.2deg)}
+.title .menu button:hover{transform:scale(1.08) rotate(-2deg);background:#fff;box-shadow:12px 12px 0 var(--vio)}
+.title .menu button.alt{background:var(--vio);color:var(--paper)}
+.title .menu button.alt:hover{background:#9170ff}
+.posterex{position:relative;z-index:5}
+.posterex img{transform-origin:right top;transition:transform .35s}
+.posterex img:hover{transform:scale(1.7) rotate(0deg)}
+.draw.mini{font-size:34px;margin:6px 0}.pex img{width:100%;border:6px solid #17101f;box-shadow:10px 10px 0 #7c4dff;transform-origin:left top;transition:transform .35s;position:relative;z-index:5}.pex img:hover{transform:scale(1.3)}
+</style></head><body>
+<div id="stage">
+ <div id="slide"></div><canvas id="fxc" width="1920" height="1080"></canvas>
+ <div id="halftone"></div><div id="grain"></div><svg width="0" height="0" style="position:absolute"><filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".02 .06" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="46"/></filter><filter id="dry" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".015 .05" numOctaves="3" seed="7" result="n1"/><feDisplacementMap in="SourceGraphic" in2="n1" scale="40" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".012 .55" numOctaves="2" seed="3" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -11 6.2" result="m"/><feComposite in="d" in2="m" operator="in"/></filter><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></svg><div id="flash"></div>
+ <div id="hud"></div><div id="prog"></div><div id="cnt"></div>
+ <div class="nav" id="prev">‹</div><div class="nav" id="next">›</div>
+ <div id="note"></div>
+</div>
+<script>
+const S=[];let SEC='0',CH='';
+function add(o){o.sec=SEC;o.lab=o.lab||CH;S.push(o)}
+function C(n,title,ref){SEC=String(n);CH='CHAPTER '+n;add({t:'chap',num:n,title,ref,id:'c'+n})}
+function N(img,txt,o){add(Object.assign({t:'n',img,txt:txt.split('|')},o||{}))}
+function R(txt,ref,o){add(Object.assign({t:'r',txt,ref},o||{}))}
+function P(kind,q,note,o){add(Object.assign({t:'p',kind,q,note},o||{}))}
+function V(ref,txt,o){add(Object.assign({t:'v',ref,txt},o||{}))}
+function TBC(txt,head,o){add(Object.assign({t:'tbc',txt,head},o||{}))}
+function A(id,title,html,o){SEC='A';CH='';add(Object.assign({t:'a',id,title,html},o||{}))}
+
+add({t:'title',id:'title'});
+
+/* ===================== CHAPTER 1 ===================== */
+C(1,'THE LONG SILENCE','Luke 1 · Matthew 1');
+
+N('c1-01',"Most stories begin with “Once upon a time,” but this one cannot, because this is not a fairy tale. It happened in a real country, on real roads, to real people who ate real bread and got real blisters. That is exactly what makes it more astonishing than any fairy tale ever told.|But before we begin, you must understand about the Silence.",{fx:'stars',note:'Set the scene: this is history, not myth. Ask: what is the difference between a fairy tale and a true story?'});
+
+N('c1-01',"For four hundred years God’s people had waited. Long ago prophets had spoken God’s words to them, but now there were none. Not a whisper. Not one new word from heaven. Imagine a telephone that has been silent for centuries. You would begin to wonder whether anyone was on the other end.|Worse, the land of Israel was no longer free. Roman soldiers marched through its towns, and Rome had set over it a king named Herod: a clever, cruel, suspicious man who trusted nobody and slept with one eye open.",{fx:'action'});
+
+R("Four hundred years of silence. Roman boots on every road. A king who trusted <em>no one</em>. And God’s people whispering one question: <em>“Has God forgotten us?”</em>");
+
+N('c1-01',"Let me show you Herod’s palace on a night in those days. It sat on its hill like a clenched fist, all white stone and watchtowers, and inside it a man lay awake. Herod had been made king by Rome, not by God, and he knew it. Every rumour frightened him. Every whisper of a rival sent his spies slinking through the streets. He had built a magnificent Temple and mighty fortresses, but you cannot build a wall high enough to keep out fear.|Down in the villages, ordinary people went on with ordinary things: grinding grain, mending nets, lighting lamps at dusk. They did not know that a different King was coming, One that Herod could neither buy nor bully nor frighten.",{fx:'action'});
+
+P('life',"Imagine someone you love has not spoken to you for a very long time. How would you feel? And how would you feel the very moment they spoke to you again?","Let students share. Link: the Silence ends in this story with a voice in the Temple.");
+
+N('c1-02',"In the hill country of Judea lived an old priest named Zechariah and his wife Elizabeth. Both loved God and kept His commands. Yet they carried one sorrow they never put down: they had no children, and now they were far too old to hope for any.|One year Zechariah’s turn came to serve in the great Temple in Jerusalem. There were so many priests that a man might wait his whole life for the honour of burning incense in the holy place, and many never got it. That day, the lot fell to Zechariah.");
+
+N('c1-02',"Outside, the crowd stood praying in the courtyard. Inside, Zechariah was alone in the golden, smoky quiet. And then he was not alone.|Beside the altar stood a figure so bright and so tall that Zechariah’s knees turned to water. The Bible says fear gripped him.|“Do not be afraid, Zechariah,” said the figure. “Your prayer has been heard. Your wife Elizabeth will bear you a son, and you are to name him John.”",{fx:'flash',sfx:'FWOOOM!'});
+
+N('c1-02',"Now I must tell you something about Zechariah, and I do not say it to be unkind. He argued. “How can I be sure of this?” he said. “I am an old man, and my wife is well on in years.”|It is never wise to argue with someone who has just stepped out of the very presence of God. “I am Gabriel,” said the angel, “and I stand in God’s presence. Because you did not believe my words, you will be silent, unable to speak, until the day these things happen.”|When Zechariah came out to the waiting crowd, he opened his mouth to bless them and found he had no voice at all.",{fx:'shake',sfx:'SILENCE!',note:'Gabriel = "God is my strength". Zechariah’s silence became a sign to the crowd that something had happened in the Temple.'});
+
+P('infer',"Zechariah couldn’t speak for about nine months. Why might that silence be a fitting result of his doubt, and even a kind of gift? (Think about what Israel had been through, and what Zechariah had been praying for.)","Possible answers: he had to listen instead of argue; his silence echoed Israel’s 400-year silence; it gave him time to watch God keep the promise.");
+
+N('c1-02',"Zechariah went home, mute but obedient, and before long Elizabeth knew that God had kept His word. “The Lord has done this for me,” she said, and she tucked herself away at home for five months, quietly marvelling.|And in the sixth month, God sent Gabriel again. This time he did not go to a temple. He went to the last place anyone would have thought to look.");
+
+N('c1-03',"Nazareth was a small, dusty, ordinary town in Galilee. Nobody ever wrote songs about Nazareth. People would one day say, “Can anything good come from there?”|In that town lived a young woman named Mary, promised in marriage to a carpenter called Joseph, a descendant of King David. I do not know what Mary was doing when the angel came. The Bible does not say, and I will not pretend it does. But I rather suspect it was something quite ordinary. God very often arrives in the middle of ordinary things.");
+
+N('c1-03',"“Greetings, favoured one!” said a voice. “The Lord is with you.”|Mary spun round, and her heart nearly stopped. She was troubled, very troubled, and wondered what such a greeting could possibly mean.|“Do not be afraid, Mary,” said Gabriel kindly. “You have found favour with God. You will have a son, and you are to call Him Jesus. He will be great, and will be called the Son of the Most High. He will sit on the throne of His father David, and of His kingdom there will be no end.”",{fx:'flash',sfx:'JESUS!'});
+
+R("“He will be great and will be called the <em>Son of the Most High</em>… and His kingdom will <em>never end</em>.”","Luke 1:32–33");
+
+N('c1-03',"Mary asked one honest question. “How can this be, since I am not yet married?”|It was not the question of doubt that Zechariah had asked. It was the question of a girl who wanted to understand, and notice how kindly the angel answered her.|“The Holy Spirit will come upon you,” said Gabriel, “and the power of the Most High will overshadow you. So the holy child will be called the Son of God. And listen: your relative Elizabeth, in her old age, is expecting a child too. For nothing is impossible with God.”");
+
+V('Luke 1:37',"For with God nothing shall be impossible.");
+
+N('c1-03',"Think what Mary was being asked. In those days a girl expecting a baby before her wedding could be whispered about, shunned, even sent away. Nazareth was a small town, and small towns have long memories.|Mary drew a breath. “I am the Lord’s servant,” she said. “May it be to me as you have said.”|And the angel left her. The room was just a room again, and the light was just light. But everything had changed.",{note:'Draw out Mary’s courage: she said yes knowing the cost.'});
+
+P('recall',"List THREE things Gabriel told Mary about the child she would have.","Any three: He will be called Jesus; great; Son of the Most High / Son of God; throne of David; kingdom without end; conceived by the Holy Spirit; holy.");
+
+N('c1-04',"Mary did not sit about wondering. She packed a bundle and hurried to the hills of Judea, a journey of several days, to Elizabeth’s house.|The moment Mary called out her greeting, Elizabeth’s baby leapt inside her. Elizabeth, filled with the Holy Spirit, cried out, “Blessed are you among women! Why am I so honoured, that the mother of my Lord should come to me?”|Then Mary did a remarkable thing. She sang. “My soul praises the Lord,” she sang, “and my spirit rejoices in God my Saviour.” And she stayed about three months.",{fx:'dust'});
+
+N('c1-04',"Mary’s song was not a quiet song. She sang that God had looked upon a nobody from a nobody town, and that from now on everyone would call her blessed. She sang that God had scattered the proud, pulled rulers down from their thrones, and lifted up the humble.|Think of it. If Herod, on his hill, had heard a village girl sing those words, he would not have thought it a lullaby. It was a battle cry. The wrong people were in charge, and God was about to turn the whole world the right way up.",{note:'Mary’s song (the Magnificat) is Luke 1:46–55.'});
+
+N('c1-05',"But when Mary came home, the news travelled faster than she did.|Joseph was a good man. The Bible says he was righteous, and he did not want to shame Mary in front of the whole town, even though he believed she had been unfaithful to him. So he made up his mind to end the engagement quietly.|Imagine him lying awake in the dark, turning the thing over and over, and finding no way through it. And then, at last, he slept.");
+
+N('c1-05',"And then came the dream, so bright and so plain that Joseph could never have mistaken it for an ordinary one.|“Joseph, son of David,” said an angel of the Lord, “do not be afraid to take Mary home as your wife. The child in her is from the Holy Spirit. She will have a son, and you are to name Him Jesus, because He will save His people from their sins.”|Joseph woke up. He did not argue, as Zechariah had. He did not ask for a second opinion. He did exactly what the angel commanded and took Mary home as his wife.",{fx:'flash',sfx:'WAKE UP!'});
+
+V('Matthew 1:21',"And she shall bring forth a son, and thou shalt call his name JESUS: for he shall save his people from their sins.");
+
+P('life',"Joseph chose to obey God even when people might whisper about him. When is it hard for YOU to do the right thing? What would help you be brave like Joseph?","Invite honest, small examples (standing up for someone, owning up, saying no to a group).");
+
+N('c1-06',"Meanwhile, in the hill country, Elizabeth’s baby was born. The neighbours wanted to name him Zechariah, after his father. “No,” said Elizabeth. “His name is John.”|They turned to the old priest, who, you will remember, had not spoken for nine months. He asked for a writing tablet and wrote: “His name is John.”|And that very instant his tongue was loosed. What do you suppose were the first words out of his mouth after nine months of silence? Complaints? No. He praised God.");
+
+N('c1-07',"Then came the order that set everything moving. Far away in Rome, Emperor Caesar Augustus, the most powerful man alive, picked up his pen and signed a decree: every person in the empire must be counted and registered, each in the town of his family’s ancestors.|Joseph’s ancestor was King David, and David came from a little town called Bethlehem, nearly ninety miles away. And Mary was expecting her baby any day.|Caesar thought he was moving his people about like pieces on a chessboard. He had no idea Who was moving <em>him</em>.",{fx:'shake',sfx:'THE DECREE!',note:'Dramatic irony: Caesar’s order fulfils Micah 5:2 (revealed in Ch.3). Ask who is really in charge.'});
+
+TBC("A decree from the most powerful man on earth… a long road… and a baby due any day. What will they find in Bethlehem?");
+
+A('poster','🎬 MISSION 1: MOVIE POSTER',`<div class="grid2" style="grid-template-columns:1.2fr 1fr 400px"><div><p>Imagine <b>The Real Action Christmas</b> is a blockbuster movie. Design the poster that makes everyone want to see it!</p>
+<ul><li><b>BIG TITLE</b> in bold, comic-style lettering</li><li><b>TAGLINE</b>: one punchy line</li><li><b>ONE KEY SCENE</b> drawn large (black, white and ONE spot colour)</li><li><b>“STARRING”</b>: at least 4 characters</li><li><b>REVIEW QUOTES</b> (e.g. ★★★★★ “Heaven-shaking!” — Shepherd Weekly)</li><li><b>RATING &amp; DATE</b> (Rated G for Glory · Coming Christmas)</li><li><b>BIBLE REFERENCE</b> at the bottom</li></ul></div>
+<div class="panel"><p style="font-size:32px"><b>TAGLINE IDEAS</b></p><ul style="font-size:32px"><li>“Four hundred years of silence. One night to break it.”</li><li>“A king was born. A tyrant was afraid.”</li><li>“The greatest rescue ever began in a feeding trough.”</li><li>“Follow the star.”</li></ul><p style="font-size:30px;margin-top:14px"><b>Tip:</b> keep it mostly black &amp; white, then use ONE colour (electric violet or purple) for the most important thing, like the star!</p></div><div class="posterex"><img src="images/poster-example.png" alt=""><p>Example poster. Hover to zoom, then make YOUR own!</p></div></div>`,{max:36,note:'Provide A3 paper. Show examples of real movie posters first if time. Success criteria on next slide.'});
+
+A('posterplan','🎬 POSTER PLANNER',`<div class="sheet"><h4>MY MOVIE TITLE</h4><div class="line"></div><h4>MY TAGLINE</h4><div class="line"></div><h4>KEY SCENE I WILL DRAW (character, action, mood)</h4><div class="line"></div><div class="line"></div><h4>STARRING (4 characters)</h4><div class="line"></div><h4>REVIEW QUOTE 1 &amp; 2</h4><div class="line"></div><div class="line"></div><h4>MY SPOT COLOUR AND WHERE I’LL USE IT</h4><div class="line"></div><h4>BIBLE REFERENCE</h4><div class="line"></div><p class="noprint" style="margin-top:10px"><button class="btn" onclick="window.open('profile-print.html','_blank')">🖨 OPEN THE ILLUSTRATED PRINT SHEET</button></p></div>`,{max:30});
+
+
+/* ===================== CHAPTER 2 ===================== */
+C(2,'THE ROAD TO BETHLEHEM','Luke 2');
+
+N('c2-01',"Joseph did not argue with Caesar, and he did not wait. Roads in those days were long and dusty, and ninety miles is a very great way for a woman about to have a baby. The Bible does not tell us whether Mary rode or walked. Pictures often show a donkey, and perhaps there was one, but I will not say so, because the Bible does not.|What the Bible <em>does</em> tell us is that they went, and that they were not alone.",{fx:'dust',note:'Gently model the difference between what the Bible says and what tradition adds.'});
+
+N('c2-01',"Every road in the land was crowded. Families, merchants, farmers, old men leaning on sticks and children asleep on their fathers’ shoulders, all hurrying to their ancestors’ towns. Roman soldiers watched from the roadside with hard faces and harder spears.|And all the while, something very odd was happening. A Roman emperor was giving orders and thinking himself the master of the world, yet his order was quietly carrying a baby toward the exact town where, seven hundred years earlier, a prophet had said a Ruler would be born.",{fx:'action'});
+
+P('infer',"Who was REALLY in charge of this journey: Caesar or God? What clues in the story tell you?","Caesar issues the decree but God’s promise (Micah 5:2) is fulfilled by it. God uses even powerful rulers’ choices to keep His promises.");
+
+N('c2-01',"Imagine the nights. They would have stopped where they could, in a corner against a wall, or beside the road under the stars, with Joseph keeping watch. The roads at night were no place for the careless, and travellers told tales of thieves who watched for lone families. Joseph slept lightly, with one hand never far from his walking staff.|Mary, with her hand upon her side, felt the baby move, and she whispered to herself the words that Gabriel had said. He will be great. Joseph heard her and said nothing, but the next morning he walked a little faster.");
+
+N('c2-02',"At last, tired to the bone, they came to Bethlehem. And Bethlehem was full.|Joseph knocked on door after door. Every family had come home for the census, and every guest room was taken. I can picture the lamplight spilling from the windows, the smell of supper, the sound of laughter, and one worried carpenter standing in the street with his wife beside him, saying again and again, “Is there any room at all?”|Then Mary’s face changed, and Joseph knew that the time had come.",{fx:'shake',sfx:'NO ROOM!'});
+
+N('c2-03',"Someone, somewhere, offered them what they had: a place where animals were kept. I cannot tell you whether it was a stable, a cave, or the lower part of a family house. The Bible only says there was “no room in the guest room.” But it was shelter, and straw, and a roof, and it was enough.|And there, in the quiet of the night, Mary gave birth to her firstborn Son. She wrapped Him in strips of cloth and laid Him in a manger, which is a feeding trough for animals.",{fx:'stars'});
+
+R("She gave birth to her firstborn Son, wrapped Him in cloths, and <em>laid Him in a manger</em>, because there was no room for them.","Luke 2:7");
+
+N('c2-03',"Stop and think about it. The One who made the stars was now a few hours old. The hands that had flung the mountains into place could not yet hold up their own head. The Maker of the whole world was asleep in a feeding trough, in a borrowed room, in a town too busy to notice.|If you want to know what God is like, look at that. He did not arrive with armies. He arrived small, and He came close.",{note:'John 1:14 connection if students are ready: "The Word became flesh and dwelt among us."'});
+
+P('think',"Jesus could have been born in a palace. Why do you think God chose a feeding trough in a crowded little town? What does that tell us about Jesus?","Humility; nearness to ordinary people; He came for everyone, including the poor; Isaiah 53 style servant King.");
+
+N('c2-03',"And what of Joseph? He had never done anything like this in his life. I expect his hands shook. He fetched what water and cloth he could find, he made the place as warm as it could be, and he stood guard over the door with the stubbornness of a man who has been entrusted with something too precious to measure.|Joseph had been told what the child’s name must be, and he named Him as the angel said: Jesus, which means “The Lord saves.” Never was a name given with more reason.");
+
+N('c2-04',"Now, on the dark hills outside Bethlehem, a handful of rough men sat around a fire. They were shepherds, and not the sort of men invited to dinner. They smelled of sheep and wood smoke, and they spent their nights guarding flocks against wolves and thieves.|It was cold. The fire popped. The sheep shifted in the dark. Nothing in the world could have been more ordinary. And you will remember what I said about God and ordinary things.",{fx:'embers'});
+
+N('c2-05',"Without warning, the night was torn open.|An angel stood among them, and the glory of the Lord shone round about them, so bright that the hills lit up like noon. The shepherds, who feared wolves and robbers and nothing else in all the world, flung themselves flat on their faces, shaking.|“Do not be afraid!” said the angel.|If you have ever been told not to be afraid at a moment like that, you will know it is not easy.",{fx:'flash',sfx:'FLASH!',note:'Notice the pattern: Zechariah, Mary, Joseph, shepherds all hear "Do not be afraid."'});
+
+V('Luke 2:10–11',"Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people. For unto you is born this day in the city of David a Saviour, which is Christ the Lord.");
+
+N('c2-05',"“And this will be a sign to you,” said the angel. “You will find a baby wrapped in cloths and lying in a manger.”|Then, before the shepherds could so much as breathe, the whole sky filled. Not one angel, but an army of them, a huge, blazing host from one horizon to the other, praising God with a sound that rolled over the hills like thunder.|“Glory to God in the highest, and on earth peace to those on whom His favour rests!”",{fx:'shake',sfx:'GLORY!'});
+
+R("<em>Glory to God in the highest</em>, and on earth peace, good will toward men!","Luke 2:14");
+
+N('c2-06',"And then, as suddenly as it had begun, it was over. The sky was dark. The stars were back. The sheep were still chewing. The fire popped.|For a moment nobody moved.|“Come on,” said one of the shepherds. “Let’s go to Bethlehem and see this thing that the Lord has told us.”|They ran. Down the rocky hillside in the dark they ran, tripping over stones, with their cloaks flying out behind them. The Bible says they went “with haste.” I should think so!",{fx:'action',sfx:'RUN!'});
+
+N('c2-06',"They searched the sleeping town, and they found it: a young mother, a worried carpenter standing guard in the doorway, and a baby lying in a manger, exactly as the angel had said.|Imagine Joseph’s face when a gang of muddy shepherds appeared at midnight! But when they told their story, all of it, the doorway softened. They knelt. And Mary, the Bible says, treasured up all these things and pondered them in her heart.");
+
+P('recall',"What SIGN did the angel give the shepherds? What did the shepherds do when they found it?","Sign: a baby wrapped in cloths lying in a manger. They knelt, told everyone what the angel had said, and went back praising God.");
+
+N('c2-06',"The shepherds went home glorifying and praising God, telling everyone they met. And the town of Bethlehem, which had had no room for Jesus, was suddenly talking about nothing else.|On the eighth day, the baby was named Jesus, just as the angel had said. And when He was about forty days old, Joseph and Mary carried Him to the Temple in Jerusalem, and brought the offering of poor people: a pair of doves. A king’s son, and a poor man’s offering. Remember that.");
+
+N('c2-07',"Now, in the Temple that day there was an old man named Simeon, a good man, who had been promised by the Holy Spirit that he would not die until he had seen the Lord’s Christ. He had waited, and waited. And when Mary and Joseph walked in, he knew.|He took the baby in his arms and said, “Lord, now I can leave in peace. My eyes have seen Your salvation, a light for all the nations.”|Then he looked at Mary more gravely. This child, he said, would not have an easy road.");
+
+N('c2-07',"There was also an old woman named Anna, eighty-four years old, a widow who never left the Temple but worshipped night and day with prayer and fasting. When she saw the baby she began thanking God, and she spoke about Him to everyone who was waiting for God to set His people free.|Two old people. One baby. Years and years of waiting, ended in a single morning.");
+
+P('life',"Simeon and Anna waited a very long time for God’s promise. What have YOU had to wait for? What helps you keep trusting when you are waiting?","Examples: a pet, a friend, answered prayer. Connect to patience and trust.");
+
+TBC("Far to the east, a caravan was setting out across the desert, following a star. And in a palace in Jerusalem, a king who trusted nobody was about to hear a question that would keep him awake for the rest of his life.");
+
+A('profile','🖋 MISSION 2: CHARACTER FILE',`<p>Choose your <b>favourite character</b> from the story. Draw them like a manga hero, then complete their <b>profile sheet</b>. <b>Next slide: see an example!</b></p><div class="grid2" style="margin-top:20px"><div class="panel"><p style="font-size:32px"><b>CHOOSE FROM:</b></p><p style="font-size:34px">Zechariah · Elizabeth · Gabriel · Mary · Joseph · a Shepherd · Simeon · Anna · Herod · John (the baby!)</p></div><div class="panel"><p style="font-size:32px"><b>DRAWING TIPS</b></p><ul style="font-size:30px"><li>Black pen only, bold lines</li><li>Dots or lines for shading (like halftone)</li><li>ONE spot colour for the most important detail</li><li>Show an <b>action pose</b> from the story!</li></ul></div></div>`,{max:36});
+
+A('profileex','🖋 EXAMPLE: GABRIEL’S FILE',`<div class="grid2" style="grid-template-columns:1160px 1fr;gap:34px;align-items:start"><div class="pex"><img src="images/profile-example.png" alt=""></div><div class="panel"><p style="font-size:34px"><b>COPY THIS LAYOUT:</b></p><ul style="font-size:31px"><li><b>BIG PORTRAIT</b> of your character</li><li><b>ROLE</b>: who are they?</li><li><b>KEY EVENTS</b>: what did they do?</li><li><b>TRAITS</b>: 3+ character words</li><li><b>ACTION POSE</b> + 3 <b>EXPRESSIONS</b></li><li><b>FUN FACT</b></li></ul><p style="font-size:28px;margin-top:10px">Hover over the picture to zoom in!</p></div></div>`,{max:34,note:'Show this example before students start. Their sheet (next slide) uses the same sections.'});
+
+A('profilesheet','🖋 MY CHARACTER FILE',`<div class="sheet"><div style="display:grid;grid-template-columns:1fr 1.1fr;gap:24px"><div><h4>NAME &amp; BIBLE VERSE</h4><div class="line"></div><div class="draw mini" style="height:380px">BIG PORTRAIT</div><h4>CHARACTER TRAITS (3+ words)</h4><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<div><h4>ROLE: who are they?</h4><div class="line"></div><h4>KEY EVENTS: what did they do?</h4><div class="line"></div><div class="line"></div><h4>ACTION POSE</h4><div class="draw mini" style="height:120px">DRAW</div><h4>EXPRESSIONS</h4><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px"><div class="draw mini" style="height:100px;margin:0">1</div><div class="draw mini" style="height:100px;margin:0">2</div><div class="draw mini" style="height:100px;margin:0">3</div></div><h4>FUN FACT</h4><div class="line"></div><div class="line"></div></div></div><p class="noprint" style="margin-top:8px"><button class="btn" onclick="window.open('profile-print.html','_blank')">🖨 OPEN THE ILLUSTRATED PRINT SHEET</button></p></div>`,{max:26});
+
+
+/* ===================== CHAPTER 3 ===================== */
+C(3,'THE STAR, THE KING & THE MIDNIGHT ROAD','Matthew 2');
+
+N('c3-01',"Now we must go back to the East, to the men whom the Bible calls <em>magi</em>. They were not wizards, whatever you may have heard, and not magicians with wands. They were scholars: learned men who studied the stars and the ancient writings, and advised kings. Many people think they came from the old Persian lands.|The Bible does not say there were three of them. It does not say they were kings, and it does not give their names. It says only that they came from the East, and that they brought three kinds of gift.",{fx:'stars',note:'Great link to the Persia topic: scholars/advisors in the Persian-Babylonian tradition. Daniel had served such men centuries before.'});
+
+N('c3-01',"They had seen a new star rise, a star that meant a king had been born in Israel. How they knew, I cannot say, though they may have read the old Jewish writings left behind by the prophet Daniel. But they knew. And they did not stay at home and admire the star. They packed, and they went.|It was a long way across the desert, many weeks of it, and no one can say what dangers lay on the road. But the Bible is clear about one thing: they came to <em>worship</em>.");
+
+R("“Where is He that is born <em>King of the Jews</em>? For we have seen His star in the east, and have come to <em>worship Him</em>.”","Matthew 2:2");
+
+N('c3-01',"Picture the caravan: the creak of saddles, the soft padding of camels, the cold desert night, and in front of them one point of light in the sky. They did not have a map to a baby. They had only a sign and a great deal of trust. Some of them may have been old men; all of them were far from home.|Here is a thing worth pondering. These scholars staked months of their lives on a single light in the sky, and crossed a desert to find the King. And there are people today who will not cross the road to find Him.",{fx:'stars',note:'Contrast: magi sought Jesus at great cost; the priests, a few miles away, did not.'});
+
+N('c3-02',"The caravan rode into Jerusalem, and the city went very quiet.|Camels. Strangers. Rich robes. And a question being asked in every marketplace: “Where is the newborn King of the Jews?”|It did not take long for that question to reach the palace. And the king in the palace was Herod.|“When King Herod heard it,” says the Bible, “he was troubled.” Of course he was. He was the king. He did not want another.",{fx:'action',sfx:'TROUBLED!'});
+
+N('c3-02',"Herod called the chief priests and the scribes, the men who knew the Scriptures best. “Where,” he demanded, “is the Christ to be born?”|They did not even have to look it up. “In Bethlehem of Judea,” they said, “for so it is written by the prophet: <em>‘But you, Bethlehem, though small among the towns of Judah, out of you will come a Ruler who will shepherd My people.’</em>”|Then Herod sent for the magi in secret. He asked them exactly when the star had appeared. And he smiled.");
+
+N('c3-02',"“Go and search carefully for the child,” said Herod sweetly. “And when you find Him, bring me word, so that I too may go and worship Him.”|Now I do not know whether you have ever seen a smile that did not reach a person’s eyes. The magi may have felt a small chill. But they bowed, and they left, and the heavy doors closed behind them.|Inside the palace, Herod’s smile slid off his face like wax off a candle.",{fx:'shake',sfx:'LIAR!'});
+
+P('infer',"Herod SAID he wanted to worship Jesus. What was he REALLY planning? What clues in the story show it? And here is another puzzle: the chief priests knew the answer, and Bethlehem was only a few miles away. Why didn’t they go?","Clues: he was “troubled”; he asked the exact time; he wanted a secret report. The priests knew Scripture but did not seek the King: knowing about God is not the same as coming to Him.");
+
+N('c3-03',"That night the magi rode south out of Jerusalem toward Bethlehem, a short ride of only a few miles in the cold dark. And there, going before them, was the star again. It moved ahead of them until it stopped over the place where the child was.|The Bible says that when they saw the star, “they were overjoyed beyond measure.” Imagine it. The long desert, the weeks of dust, the cold nights, and now it was finished. They were nearly there.",{fx:'stars',sfx:'THE STAR!',note:'Many nativity scenes combine shepherds and magi. The text places the magi later, in a “house”, with a “young child”.'});
+
+N('c3-04',"Now, a word about those Christmas pictures that show shepherds and wise men crowded together around the manger. They are lovely, but the Bible tells it a little differently. By the time the magi arrived, Jesus was no longer a newborn. Matthew calls Him a young child, and he says they found Him in a <em>house</em>.|You can imagine Joseph opening the door at night to find a line of camels, a crowd of foreign strangers in rich robes, and a stir in the street behind them.");
+
+N('c3-04',"The magi did not rise to greet Him as one greets a neighbour. They fell down on their faces and worshipped Him. Then they opened their treasure chests and gave Him gifts. Gold. Frankincense. Myrrh.|Gold was for a king. Frankincense was a sweet incense burned in worship to God. Myrrh was a costly spice used for burying the dead, and I wonder whether Mary understood that gift, and what it whispered about the end of the story.",{fx:'flash',sfx:'WORSHIP!'});
+
+V('Matthew 2:11',"And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him: and when they had opened their treasures, they presented unto him gifts; gold and frankincense and myrrh.");
+
+P('recall',"What THREE gifts did the magi bring? What do you think each one might say about who Jesus is?","Gold: King. Frankincense: worship; He is God. Myrrh: He would suffer and die.");
+
+N('c3-05',"The magi had meant to go back to Herod. But God warned them in a dream not to, and so they went home another way, slipping out of the country by night.|Herod waited. And waited. And as the days passed with no word, his smile was long gone and his temper was rising.|Then, in the dead of night, in a house in Bethlehem, Joseph woke with a start.",{fx:'action',sfx:'TICK…TOCK…'});
+
+N('c3-05',"“Get up!” said the angel of the Lord. “Take the child and His mother and flee to Egypt. Stay there until I tell you, for Herod is going to search for the child to destroy Him.”|Joseph did not ask one question. He did not wait for sunrise. The Bible says he rose <em>that very night</em>.|Quick, quiet, urgent, he woke Mary. A few belongings. The baby. And the gifts of the magi, which I think may have been just what a family needs in a foreign land (though the Bible does not say). Then out through the dark door.",{fx:'flash',sfx:'GET UP!',note:'Joseph’s instant obedience is the third time he has obeyed an angel without delay.'});
+
+R("Joseph got up, took the child and His mother <em>during the night</em>, and left for Egypt.","Matthew 2:14");
+
+N('c3-06',"Imagine that night. The street was black, and the only sound was their own footsteps and the little hush of the baby’s breathing. Joseph walked first, listening. Mary came behind, holding the child close against her. The stars wheeled overhead. Somewhere in the distance a dog barked, and everyone froze.|They walked south, through the dry country toward the edge of the desert, and then the long road into Egypt, which was outside Herod’s power. Every step took them farther from the danger, but nobody knew yet how far was far enough.",{fx:'action',sfx:'RUN!'});
+
+N('c3-06',"When Herod finally understood that the magi had outwitted him, his rage was terrible. He sent soldiers to Bethlehem, and the Bible tells us, in a few sad words, that a dreadful thing happened to the little boys of that town. I will not make you watch it. Some things in the Bible are told quietly because they are too sad to be told loudly.|But I want you to notice one thing. Jesus was already safe, and God’s plan could not be stopped, not even by the most powerful king in the land.",{note:'Handle with care. Do not dwell on detail. Pause for quiet. Offer to talk to any child who is upset.'});
+
+P('think',"This part of the story is sad. Where in the story can you see that God was still in control and protecting His plan? How can we trust God when sad things happen in the world?","Be gentle and honest. God warned the magi, warned Joseph, and brought Jesus through. We trust God because Jesus came to deal with sin and evil, and one day He will make all things right.");
+
+N('c3-06',"And so the family crossed into Egypt. There were many Jewish families living there in those days, so perhaps Joseph and Mary found friendly faces in a strange land. The Bible does not say. But it says something wonderful about this journey.|Long ago, God had called His people Israel out of Egypt. Now, the true Son of God went down into Egypt and came out again, just as Israel once had. Matthew points to an old saying of the prophet Hosea: “Out of Egypt I called My Son.” Every step of the story, you see, had been planned.",{fx:'dust',note:'Hosea 11:1 / Matthew 2:15. Jesus relives and fulfils Israel’s story.'});
+
+N('c3-07',"Joseph and Mary stayed in Egypt until Herod died. The Bible does not tell us how long that was, and it does not tell us what they did there. But it does say that one more night an angel came to Joseph in a dream.|“Get up,” said the angel. “Take the child and His mother and go back to Israel, for those who were trying to take the child’s life are dead.”|And once again, Joseph got up.",{fx:'dust'});
+
+N('c3-08',"They went home, not to Bethlehem, where Herod’s son now ruled, but to the quiet, dusty, unimportant town of Nazareth in Galilee. And there a boy named Jesus grew up in a carpenter’s house, in a town nobody thought much about.|And so ends the Silence. It did not end with a trumpet or with an army or with a palace. It ended with a baby’s cry in the night, in a town too busy to notice. And the whole world has never been the same.",{fx:'stars'});
+
+V('John 1:14',"And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth.");
+
+P('mine',"If YOU stepped into this story, which person would you be: Mary, Joseph, a shepherd, a magus, Simeon, Anna… or someone else? Why? What would you say or do?","Great link to the character profile activity.");
+
+TBC("The silence is broken. God has come to live with His people. Now it is YOUR turn: act it out and film it!","THE END… OR THE BEGINNING?");
+
+A('film','🎥 MISSION 3: FILM THE SCENE',`<div class="grid2"><div><ul><li>Groups of <b>5–7</b>. Choose ONE scene (next slides).</li><li><b>Roles:</b> Director · Camera (iPad) · Actors · Narrator · Props &amp; Costumes.</li><li><b>Plan:</b> read the script · decide who stands where · gather props.</li><li><b>Rehearse</b> twice, loud and clear.</li><li><b>Film:</b> iPad sideways (landscape) · hold still · one take at a time · 90 seconds max.</li><li><b>Watch</b> your film and tell the class one thing you did well.</li></ul></div>
+<div class="panel"><p style="font-size:32px"><b>🎬 DIRECTOR’S SHOT LIST</b></p><ol style="font-size:31px;margin-left:1.4em"><li>Title card: scene name on paper</li><li>Wide shot (everyone)</li><li>Close-up of the most important face</li><li>Action shot (the BIG moment!)</li><li>Last shot: freeze and hold 3 seconds</li></ol><p style="font-size:30px;margin-top:12px"><b>Remember:</b> no one in the scene is silly. This is a true story about real people and the real God.</p></div></div>`,{max:36,note:'15 iPads: with groups of 5–7, about 4–5 groups. Stagger filming so groups can film in quiet spaces.'});
+
+const L=(r,t,d)=>'<p><b>'+r+'</b>'+(d?'<i>('+d+')</i> ':' ')+t+'</p>';
+A('s1','🎥 SCENE 1: “FEAR NOT, MARY” (Luke 1:26–38)',`<div class="sheet script">`+
+L('NARRATOR','In the little town of Nazareth, a young woman named Mary was doing her ordinary work.')+
+L('GABRIEL','Greetings, favoured one! The Lord is with you.','steps forward, bright and calm')+
+L('MARY','Who…? What can this greeting mean?','steps back, troubled')+
+L('GABRIEL','Do not be afraid, Mary. You have found favour with God. You will have a son and you will call Him Jesus. He will be called the Son of the Most High, and His kingdom will never end.')+
+L('MARY','How can this be? I am not yet married.','honest, not doubting')+
+L('GABRIEL','The Holy Spirit will come upon you, and the holy child will be called the Son of God. Even your relative Elizabeth is expecting a child. For nothing is impossible with God.')+
+L('MARY','I am the Lord’s servant. May it be to me as you have said.','bows her head')+
+L('NARRATOR','And the angel left her.','everyone freezes')+`<p class="noprint" style="margin-top:10px"><button class="btn" onclick="window.open('scripts-print.html','_blank')">🖨 OPEN PRINTABLE SCRIPTS</button></p></div>`,{max:34});
+
+A('s2','🎥 SCENE 2: “GOOD NEWS ON A DARK HILL” (Luke 2:8–20)',`<div class="sheet script">`+
+L('NARRATOR','Outside Bethlehem, shepherds kept watch over their flocks by night.')+
+L('SHEPHERD 1','Did you hear that? Something is out there.','looks into the dark')+
+L('SHEPHERD 2','Only the wind. Keep the fire going.')+
+L('ANGEL','Do not be afraid! I bring you good news of great joy for all people. Today a Saviour has been born to you; He is Christ the Lord. You will find a baby wrapped in cloths, lying in a manger.','stands on a chair; shepherds fall to the ground')+
+L('ALL (ANGELS)','Glory to God in the highest, and on earth peace to those on whom His favour rests!','arms wide, loud!')+
+L('SHEPHERD 3','Let’s go to Bethlehem and see this thing the Lord has told us about!')+
+L('SHEPHERD 1','Run!','all run on the spot, then stop at the manger')+
+L('SHEPHERD 2','It is just as the angel said.','kneels')+
+L('NARRATOR','And Mary treasured all these things in her heart.')+`<p class="noprint" style="margin-top:10px"><button class="btn" onclick="window.open('scripts-print.html','_blank')">🖨 OPEN PRINTABLE SCRIPTS</button></p></div>`,{max:33});
+
+A('s3','🎥 SCENE 3: “THE KING WHO WAS AFRAID” (Matthew 2:1–12)',`<div class="sheet script">`+
+L('MAGUS 1','We saw His star when it rose in the east. Where is the One born King of the Jews? We have come to worship Him.','bows')+
+L('HEROD','King of the Jews?','grips his throne; forced smile')+
+L('HEROD','Summon the chief priests! Where is the Christ to be born?')+
+L('CHIEF PRIEST','In Bethlehem of Judea. For the prophet wrote: “From you, Bethlehem, will come a Ruler who will shepherd My people.”','unrolls a scroll')+
+L('HEROD','','whispers to the magi')+
+L('HEROD','Go and search carefully for the child. When you find Him, bring me word, so that I too may go and worship Him.','smile that doesn’t reach his eyes')+
+L('MAGUS 2','Something troubles me about that smile.','aside to Magus 1')+
+L('NARRATOR','The magi found Jesus and knelt and gave Him gold, frankincense and myrrh. Then God warned them in a dream, and they went home another way.')+`<p class="noprint" style="margin-top:10px"><button class="btn" onclick="window.open('scripts-print.html','_blank')">🖨 OPEN PRINTABLE SCRIPTS</button></p></div>`,{max:33});
+
+A('s4','🎥 SCENE 4: “MIDNIGHT ESCAPE” (Matthew 2:13–15)',`<div class="sheet script">`+
+L('NARRATOR','That night, in Bethlehem, Joseph lay sleeping.')+
+L('ANGEL','Joseph! Get up! Take the child and His mother and flee to Egypt. Stay there until I tell you, for Herod is going to search for the child to destroy Him.','urgent whisper; Joseph sits bolt upright')+
+L('JOSEPH','Mary! Wake up. Quickly. We must leave now.')+
+L('MARY','Now? In the dark?','picks up the baby')+
+L('JOSEPH','God has spoken. We go tonight.')+
+L('MARY','Then we go.','steps to the door')+
+L('NARRATOR','So Joseph got up, took the child and His mother, and left during the night for Egypt. And there they stayed until Herod died.','slow walk across the room in the dark; freeze')+`<p class="noprint" style="margin-top:10px"><button class="btn" onclick="window.open('scripts-print.html','_blank')">🖨 OPEN PRINTABLE SCRIPTS</button></p></div>`,{max:34,note:'Optional extension: Scene 5 (return to Nazareth, Matthew 2:19–23) is short enough for students to write their own.'});
+
+A('tips','🎬 FILMING TIPS: MAKE IT LOOK LIKE A MOVIE',`<div class="grid2"><div class="panel"><p style="font-size:34px"><b>📷 CAMERA</b></p><ul style="font-size:32px"><li>Open the <b>Camera</b> app → <b>Video</b></li><li>Hold the iPad sideways</li><li>Lean the iPad on a stack of books to keep it steady</li><li>Close-up for feelings, wide shot for action</li></ul></div><div class="panel"><p style="font-size:34px"><b>🎭 ACTING</b></p><ul style="font-size:32px"><li>Speak slowly and clearly</li><li>Use your face: afraid, amazed, worried</li><li>Freeze for 3 seconds at the end</li><li>Use a simple prop: scroll, scarf, a doll for the baby</li></ul></div></div><p style="margin-top:30px;font-size:34px"><b>SPOT-COLOUR TRICK:</b> use ONE coloured item (a purple scarf or cloth) so it stands out in the black-and-white world of your scene.</p>`,{max:34});
+
+A('share','⭐ SHARE &amp; CELEBRATE',`<ul><li><b>Gallery walk:</b> posters and character files displayed. Leave a sticky note: <i>“I like… because…”</i></li><li><b>Film premiere:</b> watch the scenes. Popcorn optional.</li><li><b>Class chat:</b> what surprised you most about the REAL Christmas story?</li></ul><div class="panel" style="margin-top:30px"><p style="font-size:40px;text-align:center"><b>“For unto you is born this day a Saviour, which is Christ the Lord.”</b></p><p style="text-align:center;font-size:32px">— Luke 2:11</p></div>`,{max:38});
+
+A('hub','YOUR THREE MISSIONS',`<div class="cards">
+<div class="card" onclick="go('poster')"><h3>🎬 MISSION 1: MOVIE POSTER</h3><p>Do this <b>after Chapter 1</b>. Design a blockbuster poster for <b>The Real Action Christmas</b>.</p><span class="go">GO →</span></div>
+<div class="card" onclick="go('profile')"><h3>🖋 MISSION 2: CHARACTER FILE</h3><p>Do this <b>after Chapter 2</b>. Draw your favourite character and fill in an anime-style profile sheet.</p><span class="go">GO →</span></div>
+<div class="card" onclick="go('film')"><h3>🎥 MISSION 3: FILM THE SCENE</h3><p>Do this <b>after Chapter 3</b>. Act it out and record it on the iPad using a printed script.</p><span class="go">GO →</span></div></div>
+<p style="margin-top:36px;font-size:34px"><b>Teacher:</b> each mission follows its chapter in the slides. This page lets you jump to any of them. Press <b>T</b> for notes.</p>`,{note:'Order: Chapter 1 then Mission 1 (poster, 40 min). Chapter 2 then Mission 2 (character, 40 min). Chapter 3 then Mission 3 (film, 2 x 40 min).'});
+
+
+</script>
+<script>
+(function(){
+const stage=document.getElementById('stage'),slideEl=document.getElementById('slide'),hud=document.getElementById('hud');
+let i=0,notes=false,sound=false,mode='dust',tmr=null;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
+addEventListener('resize',fit);fit();
+/* ---- sound ---- */
+let ac;function boom(){if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sawtooth';o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(28,t+.55);g.gain.setValueAtTime(.45,t);g.gain.exponentialRampToValueAtTime(.001,t+.65);o.connect(g);g.connect(ac.destination);o.start();o.stop(t+.7)}catch(e){}}
+/* ---- art ---- */
+window.imgErr=function(el){const o=['png','jpg','jpeg','webp'];const k=o.indexOf(el.dataset.t||'png');if(k<o.length-1){el.dataset.t=o[k+1];var a=el.closest('.art');el.src='images/'+(a?a.dataset.img:'title-01')+'.'+o[k+1]}else el.style.display='none'};
+const IMGPOS={'c1-01':'22% 50%','c1-02':'50% 50%','c1-03':'50% 50%','c1-04':'45% 50%','c1-05':'55% 50%','c1-06':'50% 50%','c1-07':'45% 50%','c2-01':'35% 50%','c2-02':'25% 50%'};
+function art(img,flip){return '<div class="artwrap'+(flip?' flip':'')+'"><div class="art" data-img="'+img+'"><div class="ph"><span>'+img+'</span></div><img alt="" style="object-position:'+(IMGPOS[img]||'50% 50%')+'" src="images/'+img+'.png" onerror="imgErr(this)"><div class="ht"></div></div></div>'}
+function chip(s,flip){return '<div class="chip '+(flip?'r':'l')+'">'+s.lab+'</div>'}
+function build(s,k){
+ const flip=k%2===1;
+ switch(s.t){
+ case 'title':return '<div class="title"><div class="bg"><div class="ph"><span>title-01</span></div><img src="images/title-01.png" onerror="imgErr(this)" data-t="png"></div><div class="bgshade"></div><div class="speed hot"></div><div class="inner"><div class="pre">THE REAL ACTION CHRISTMAS</div><h1>THE NIGHT THE SILENCE BROKE</h1><div class="sub">The true story of Jesus’ birth — in three chapters &nbsp;·&nbsp; Luke 1–2 &amp; Matthew 1–2</div><div class="menu"><button data-go="c1">📖 CHAPTER 1</button><button data-go="c2">📖 CHAPTER 2</button><button data-go="c3">📖 CHAPTER 3</button><button data-go="hub" class="alt">🎬 ACTIVITIES</button></div><div class="keys">START: → &nbsp;·&nbsp; F FULLSCREEN &nbsp;·&nbsp; T TEACHER NOTES &nbsp;·&nbsp; S SOUND</div></div></div>';
+ case 'chap':return '<div class="chap"><div class="speed hot"></div><div class="lbl">CHAPTER</div><div class="num">'+s.num+'</div><h1>'+s.title+'</h1><div class="ref">'+s.ref+'</div><div class="tm">READING TIME ≈ 20 MINUTES</div></div>';
+ case 'n':return chip(s,flip)+art(s.img,flip)+'<div class="speed'+(s.fx==='action'?' hot':'')+'"></div><div class="box'+(flip?' left':'')+'"><div class="txt fit">'+s.txt.map((p,j)=>'<p style="--i:'+j+'">'+p+'</p>').join('')+'</div></div>'+(s.sfx?'<div class="sfx" style="'+(s.sp||(flip?'right:70px;top:110px':'left:60px;top:110px'))+'">'+s.sfx+'</div>':'');
+ case 'r':return '<div class="read"><div class="speed"></div><div class="badge">📣 CLASS READS ALOUD TOGETHER</div><div class="rtxt">'+s.txt+'</div>'+(s.ref?'<div class="rref">'+s.ref+'</div>':'')+'</div>';
+ case 'p':{const K=PK[s.kind];return '<div class="pause"><div class="pbadge">'+K.i+' '+K.n+'</div><div class="pq fit" data-max="58">'+s.q+'</div><div class="psub">'+(s.sub||K.s)+'</div><div class="timer noprint"><button class="btn" data-t="30">30 SEC</button><button class="btn" data-t="60">1 MIN</button><button class="btn" data-t="120">2 MIN</button><span id="tm"></span></div></div>'}
+ case 'v':return '<div class="verse"><div class="speed"></div><div class="qm">“</div><div class="vt">'+s.txt+'</div><div class="vr">— '+s.ref+'</div></div>';
+ case 'tbc':return '<div class="tbc"><div class="speed hot"></div><h1>'+(s.head||'TO BE CONTINUED…')+'</h1><p>'+s.txt+'</p></div>';
+ case 'a':return '<div class="act"><h2>'+s.title+'</h2><div class="abody fit" data-max="'+(s.max||38)+'">'+s.html+'</div></div>';
+ }}
+const PK={think:{i:'🤔',n:'THINK ABOUT IT',s:'Think quietly for 20 seconds… then share with a partner.'},
+infer:{i:'🔍',n:'READ BETWEEN THE LINES',s:'The answer isn’t written in the story — find the clues! Start: “I think… because the story says…”'},
+recall:{i:'📖',n:'COMPREHENSION CHECK',s:'Go back to the story. Find the proof!'},
+life:{i:'💞',n:'LIFE CONNECTION',s:'Link the story to your own life. Start: “This reminds me of…”'},
+mine:{i:'💭',n:'YOUR THOUGHT',s:'There is no wrong answer — be ready to explain your thinking.'}};
+/* ---- fit text ---- */
+function fitAll(){document.querySelectorAll('.fit').forEach(el=>{let f=+(el.dataset.max||(el.classList.contains('txt')?46:40));el.style.fontSize=f+'px';const box=el.classList.contains('txt')?el.parentElement:null;const lim=box?box.clientHeight-100:(el.classList.contains('abody')?1080-48-200:520);let n=0;while(el.scrollHeight>lim&&f>20&&n++<60){f--;el.style.fontSize=f+'px'}})}
+/* ---- particles ---- */
+const cv=document.getElementById('fxc'),cx=cv.getContext('2d');let P=[];
+function seed(){P=[];const n=mode==='stars'?110:mode==='embers'?60:50;for(let q=0;q<n;q++)P.push({x:Math.random()*1920,y:Math.random()*1080,r:Math.random()*3+1,v:Math.random()*.8+.2,p:Math.random()*6})}
+function tick(t){cx.clearRect(0,0,1920,1080);if(mode!=='none'){for(const p of P){if(mode==='stars'){cx.fillStyle='rgba(255,230,140,'+(.3+.7*Math.abs(Math.sin(t/700+p.p)))+')';cx.beginPath();cx.arc(p.x,p.y*.7,p.r,0,7);cx.fill()}else if(mode==='embers'){p.y-=p.v*1.4;p.x+=Math.sin(t/600+p.p);if(p.y<-10){p.y=1090;p.x=Math.random()*1920}cx.fillStyle='rgba(255,'+(140+p.r*20)+',20,.75)';cx.fillRect(p.x,p.y,p.r*1.6,p.r*1.6)}else{p.x+=p.v*.9;p.y+=Math.sin(t/900+p.p)*.3;if(p.x>1930){p.x=-10;p.y=Math.random()*1080}cx.fillStyle='rgba(255,255,255,.35)';cx.fillRect(p.x,p.y,p.r,p.r)}}}requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+const NOTES=['do not be afraid','the silence is broken','fear not','a Saviour is born','nothing is impossible with God','glory to God in the highest','he will save his people','follow the star','get up and go','Bethlehem of Judea','Immanuel: God with us','the Word became flesh'];
+const TRK=['1 the long silence','2 the road to bethlehem','3 star, king &amp; midnight road','4 glory in the highest','5 out of egypt'];
+function collage(k,q){let r=(k*9301+49297)%233280;const R=()=>{r=(r*9301+49297)%233280;return r/233280};
+ let h='<div class="collage">';
+ const nb=q?3:4+Math.floor(R()*3);
+ for(let q=0;q<nb;q++){const w=300+R()*900,hh=70+R()*230,x=-100+R()*1900,y=-60+R()*1000,c=R()<.55?'':(R()<.5?' d':' l');h+='<div class="blk'+c+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+hh+'px;transform:rotate('+(R()*14-7)+'deg);opacity:'+(.25+R()*.4)+'"></div>'}
+ for(let qq=0;qq<(q?2:5);qq++){const t=NOTES[Math.floor(R()*NOTES.length)],v=q?true:R()<.5,x=q?(R()<.5?14+R()*30:1860+R()*20):(R()<.5?20+R()*160:1650+R()*220),y=40+R()*(q?500:700);h+='<div class="note'+(v?' v':'')+'" style="left:'+x+'px;top:'+y+'px;font-size:'+(34+R()*22)+'px;transform:rotate('+(R()*10-5)+'deg)">'+t+'</div>'}
+ if(!q)h+='<div class="trk" style="left:'+(R()<.5?30:1680)+'px;bottom:40px;transform:rotate(-3deg)">'+TRK.join('<br>')+'</div>';
+ const sx=q?40:(R()<.5?60:1560),sy=q?30:(R()<.5?40:620);
+ h+='<svg class="sc" style="left:'+sx+'px;top:'+sy+'px;transform:rotate('+(R()*40-20)+'deg)" width="230" height="230" viewBox="0 0 100 100" fill="none" stroke="#b794f6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 L61 40 L94 40 L67 59 L77 92 L50 72 L23 92 L33 59 L6 40 L39 40 Z M52 12 L40 42 M30 58 L70 60"/></svg>';
+ const cx=q?1640:(R()<.5?1560:70),cy=q?30:(R()<.5?60:560);
+ h+='<svg class="sc" style="left:'+cx+'px;top:'+cy+'px" width="250" height="250" viewBox="0 0 250 250"><defs><path id="ring'+k+'" d="M125 125 m-95 0 a95 95 0 1 1 190 0 a95 95 0 1 1 -190 0"/></defs><circle cx="125" cy="125" r="118" fill="none" stroke="#efe7d6" stroke-width="3"/><circle cx="125" cy="125" r="70" fill="none" stroke="#efe7d6" stroke-width="2"/><text font-family="Jost,Arial" font-weight="800" font-size="19" letter-spacing="5" fill="#efe7d6"><textPath href="#ring'+k+'">THE REAL ACTION CHRISTMAS · LUKE · MATTHEW ·</textPath></text><text x="125" y="140" text-anchor="middle" font-family="Permanent Marker,cursive" font-size="46" fill="#efe7d6">✦</text></svg>';
+ const ox=R()<.5?1380:300,oy=q?1010:(R()<.5?980:20);
+ h+='<div class="sc" style="left:'+ox+'px;top:'+oy+'px;border:3px solid #efe7d6;border-radius:50%;padding:6px 34px;color:#efe7d6;font:800 24px Jost,Arial;letter-spacing:4px;transform:rotate(-4deg)">JUDEA · YEAR 0</div>';
+ return h+'</div>'}
+/* ---- show ---- */
+function show(n){
+ i=Math.max(0,Math.min(S.length-1,n));const s=S[i];
+ clearInterval(tmr);
+ slideEl.className='';slideEl.innerHTML=(s.t==='a'?'':collage(i,['r','v','tbc'].indexOf(s.t)>=0))+(['chap','r','v','tbc','p','title'].indexOf(s.t)>=0&&false?'':'')+(['chap','r','v','tbc','p','title'].indexOf(s.t)>=0?'<div class="brush b1"></div><div class="brush b2"></div><div class="brush b3"></div>':'')+build(s,i);
+ mode=s.fx==='stars'||s.fx==='embers'||s.fx==='dust'?s.fx:(s.sec==='1'?'dust':s.sec==='2'?'stars':s.sec==='3'?'embers':'none');
+ if(s.t==='p'||s.t==='a'||s.t==='r'||s.t==='v')mode='none';seed();
+ fitAll();setTimeout(fitAll,400);
+ if(s.fx==='shake'||s.t==='chap'){void slideEl.offsetWidth;slideEl.classList.add('shake');boom()}
+ if(s.fx==='flash'||s.fx==='shake'||s.t==='chap'){const f=document.getElementById('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
+ slideEl.querySelectorAll('.timer .btn').forEach(b=>b.onclick=()=>{let t=+b.dataset.t;const el=document.getElementById('tm');clearInterval(tmr);el.textContent=t;tmr=setInterval(()=>{t--;el.textContent=t>0?t:'⏰';if(t<=0){clearInterval(tmr);boom()}},1000)});
+ slideEl.querySelectorAll('.art').forEach(a=>{a.ondragover=e=>e.preventDefault();a.ondrop=e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f){const im=a.querySelector('img');im.style.display='block';im.src=URL.createObjectURL(f)}}});
+ const stl=slideEl.querySelector('.artwrap');if(stl)stage.onmousemove=e=>{const r=stage.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;slideEl.querySelectorAll('.art img').forEach(m=>{m.style.setProperty('--px',(x*-26)+'px');m.style.setProperty('--py',(y*-18)+'px')});hudShow()};else stage.onmousemove=hudShow;
+ document.getElementById('prog').style.width=(100*i/(S.length-1))+'%';
+ document.getElementById('cnt').textContent=(i+1)+' / '+S.length;
+ const nt=document.getElementById('note');nt.innerHTML='<b>TEACHER NOTE</b> &nbsp; '+(s.note||'—');nt.style.display=notes&&s.note?'block':'none';
+ try{localStorage.setItem('rc-pos',i)}catch(e){}
+}
+function go(id){const k=S.findIndex(x=>x.id===id);if(k>=0)show(k)}
+window.go=go;
+/* ---- hud ---- */
+hud.innerHTML=[['TITLE','title'],['CH 1','c1'],['CH 2','c2'],['CH 3','c3'],['ACTIVITIES','hub'],['🔊','snd']].map(a=>'<button class="btn" data-g="'+a[1]+'">'+a[0]+'</button>').join('');
+hud.onclick=e=>{const g=e.target.dataset.g;if(!g)return;if(g==='snd'){sound=!sound;e.target.textContent=sound?'🔊 ON':'🔇';boom()}else go(g)};
+hud.querySelector('[data-g=snd]').textContent='🔇';
+let ht;function hudShow(){hud.classList.add('show');clearTimeout(ht);ht=setTimeout(()=>hud.classList.remove('show'),2600)}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+addEventListener('keydown',e=>{const k=e.key;
+ if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();show(i+1)}
+ else if(k==='ArrowLeft'||k==='PageUp'){show(i-1)}
+ else if(k==='Home')show(0);else if(k==='End')show(S.length-1);
+ else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+ else if(k==='t'||k==='T'){notes=!notes;show(i)}
+ else if(k==='s'||k==='S'){sound=!sound;hud.querySelector('[data-g=snd]').textContent=sound?'🔊 ON':'🔇';boom()}
+});
+slideEl.addEventListener('click',e=>{const m=e.target.closest('[data-go]');if(m){go(m.dataset.go);return}
+ if(e.target.closest('button,.card,a'))return;const r=stage.getBoundingClientRect();(e.clientX-r.left)<r.width*.2?show(i-1):show(i+1)});
+window.go=go;
+let st=0;try{st=+localStorage.getItem('rc-pos')||0}catch(e){}
+show(st<S.length?st:0);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+window.__S=S;window.__show=show;
+})();
+</script></body></html>
